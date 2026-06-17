@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Beatfreak Mastering Suite</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="app">
+<aside class="sidebar">
+<div class="brand"><div class="logo">BF</div><div><h1>Beatfreak</h1><p>Mastering Suite</p></div></div>
+<nav><span>Home</span><span>Equalizer</span><span>Compressor</span><span>Limiter</span><span>Loudness</span><span>Export</span></nav>
+<section class="presetBox">
+<h3>Presets</h3>
+<button onclick="applyPreset('afro')">Afro House</button>
+<button onclick="applyPreset('amapiano')">Amapiano</button>
+<button onclick="applyPreset('hiphop')">Hip Hop</button>
+<button onclick="applyPreset('pop')">Pop Moderno</button>
+</section>
+</aside>
+<section class="workspace">
+<header class="topbar"><div><h2>Mastering Web</h2><p id="fileName">Nenhum ficheiro carregado</p></div><label class="upload">Importar áudio<input id="audioInput" type="file" accept="audio/*"></label></header>
+<section class="wave"><div class="fakeWave" id="fakeWave"></div><audio id="audio"></audio><button class="play" id="playBtn">▶</button></section>
+<section class="grid">
+<div class="panel"><div class="panelHead"><h3>Input Gain</h3><strong id="gainValue">1.10</strong></div><input id="gain" type="range" min="0.5" max="2" step="0.01" value="1.10"></div>
+<div class="panel"><div class="panelHead"><h3>Compressor Threshold</h3><strong id="thresholdValue">-12 dB</strong></div><input id="threshold" type="range" min="-30" max="0" value="-12"></div>
+<div class="panel"><div class="panelHead"><h3>Ratio</h3><strong id="ratioValue">2.5:1</strong></div><input id="ratio" type="range" min="1" max="6" step="0.1" value="2.5"></div>
+<div class="panel"><div class="panelHead"><h3>Limiter Ceiling</h3><strong id="limiterValue">-0.8 dBTP</strong></div><input id="limiter" type="range" min="-3" max="0" step="0.1" value="-0.8"></div>
+</section>
+<section class="meters"><div><h3>Loudness</h3><strong>-8.7 LUFS</strong><p>Integrated target</p></div><div><h3>True Peak</h3><strong id="truePeak">-0.8 dBTP</strong><p>Limiter ceiling</p></div><div><h3>Export</h3><button class="export">Exportar Master</button></div></section>
+</section>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
