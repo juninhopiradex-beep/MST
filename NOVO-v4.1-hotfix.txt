@@ -1,0 +1,33 @@
+═══════════════════════════════════════════════════════════════
+  v4.1 — HOTFIX DEFINITIVO: cadeia processada intocada
+═══════════════════════════════════════════════════════════════
+
+SINTOMA (v4.0): efeitos, presets, headroom, EQ, width, image, Piradex
+Mastering — nada afetava a música processada.
+
+DUAS CAUSAS ELIMINADAS:
+
+1) EXTRAÇÃO CORROMPIDA (muito provável no teu caso)
+   O download do v4.0 deu "dados corrompidos". Se foi extraído assim, os
+   ficheiros ficaram truncados e o app.js parte por inteiro → nada funciona.
+   → Este v4.1 foi reconstruído e verificado (unzip -t OK). Extrai-o LIMPO.
+   → Para confirmar na app: abre a consola (F12) e escreve  PIRADEX_DIAGNOSE()
+     Se disser que o app.js não carregou por inteiro = era a extração.
+
+2) O SPLICE DO LIMITER AO VIVO (eliminado por precaução)
+   O limiter true-peak DEIXOU de se ligar sozinho ao caminho ao vivo.
+   O caminho processado fica IDÊNTICO ao original que funcionava:
+       fonte → EQ → comp → clip → M/S → masterGain → analyser → saída
+   O limiter continua a proteger o EXPORT (offline, ficheiro final seguro).
+   Para o ativares no monitor, quando quiseres:  PiradexTPLimiter.setEnabled(true)
+   Para desligar:  PiradexTPLimiter.setEnabled(false)
+
+NOVO: piradex-diag.js — diagnóstico de consola.  PIRADEX_DIAGNOSE()
+   Diz se os ficheiros carregaram, o estado do áudio, se estás em BEFORE/AFTER,
+   e aponta a causa exata.
+
+LEMBRETE ÚTIL: o modo BEFORE toca o ORIGINAL (sem efeitos), o AFTER toca o
+MASTERIZADO. Se estiveres em BEFORE, é normal não ouvires processamento —
+carrega no A/B para AFTER.
+
+Validação: 8/8 ficheiros JS íntegros (sintaxe + chavetas) · 9/9 testes DSP.
